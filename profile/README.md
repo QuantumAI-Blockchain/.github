@@ -54,7 +54,7 @@ The on-chain AI. **aether-v7.2-unified** is a frozen Qwen2.5-7B base plus a ten-
 
 ### The frontier · Decentralised serving of a giant model &nbsp;`built, not live`
 
-A stack to serve a **2.8-trillion-parameter open Mixture-of-Experts** (Kimi-K3 class) across ordinary **12GB consumer GPUs**, paid per token on chain, owned by no one. The model is sharded by layer across volunteer nodes; a token hops node to node; each hop is signed and settled against an on-chain proof. The primitives (a 4-bit MXFP4 codec, sparse expert dispatch, the layer pipeline, per-layer Merkle verify-before-load, per-hop settlement, redundancy and reroute) are built and hardened. It is not live: it needs the weights mirrored and a fleet of volunteer nodes. The engineering is public: [serving a frontier MoE on 12GB GPUs](https://qbc.network/blog/serving-a-frontier-moe-on-12gb-gpus).
+A stack to serve a **2.8-trillion-parameter open Mixture-of-Experts** (Kimi-K3 class) across ordinary **12GB consumer GPUs**, paid per token on chain, owned by no one. The model is sharded by layer across volunteer nodes; a token hops node to node; each hop is signed and settled against an on-chain proof. The primitives (a 4-bit MXFP4 codec, sparse expert dispatch, the layer pipeline, per-layer Merkle verify-before-load, per-hop settlement, redundancy and reroute) are built and hardened. It is not live: it needs the weights mirrored and a fleet of volunteer nodes. The engineering is documented in full: [serving a frontier MoE on 12GB GPUs](https://qbc.network/blog/serving-a-frontier-moe-on-12gb-gpus).
 
 ---
 
@@ -78,21 +78,16 @@ A stack to serve a **2.8-trillion-parameter open Mixture-of-Experts** (Kimi-K3 c
 
 ---
 
-## Repositories
+## What we build
 
-| Repository | Language | Layer | What it is |
-|---|---|---|---|
-| [`substrate-node`](https://github.com/QuantumAI-Blockchain/substrate-node) | Rust | L1 | The Substrate chain: pallets, PQ crypto, VQE mining, finality |
-| [`qubitcoin-qvm`](https://github.com/QuantumAI-Blockchain/qubitcoin-qvm) | Go | L2 | EVM-compatible VM with quantum opcodes (chain 3303) |
-| [`solidity-contracts`](https://github.com/QuantumAI-Blockchain/solidity-contracts) | Solidity | L2 | Governance, reward, and serving-economy contracts |
-| [`qubitcoin-aether`](https://github.com/QuantumAI-Blockchain/qubitcoin-aether) | Rust | L3 | AethersMind: the in-process model, training, and serving |
-| [`aether-cli`](https://github.com/QuantumAI-Blockchain/aether-cli) | Rust | L3 | One-command onboarding to train, verify, or serve |
-| [`aether-seeder`](https://github.com/QuantumAI-Blockchain/aether-seeder) | Rust | L3 | Distributed knowledge-fabric ingestion |
-| [`qubitcoin-frontend`](https://github.com/QuantumAI-Blockchain/qubitcoin-frontend) | TypeScript | App | qbc.network: explorer, wallet, dashboards |
-| [`aethersmind-frontend`](https://github.com/QuantumAI-Blockchain/aethersmind-frontend) | TypeScript | App | aethersmind.com: the chat-first AI product |
-| [`dilithium-wasm`](https://github.com/QuantumAI-Blockchain/dilithium-wasm) | Rust | Crypto | Client-side ML-DSA for the browser wallet |
-| [`qbc-pq-confidential`](https://github.com/QuantumAI-Blockchain/qbc-pq-confidential) | Rust | Crypto | Post-quantum confidential-transaction STARK proofs |
-| [`api-gateway`](https://github.com/QuantumAI-Blockchain/api-gateway) · [`blockchain-indexer`](https://github.com/QuantumAI-Blockchain/blockchain-indexer) · [`rust-p2p`](https://github.com/QuantumAI-Blockchain/rust-p2p) | Rust | Infra | Gateway, indexer, and libp2p networking |
+Roughly two dozen components across the three layers and the frontier serving stack.
+
+- **Layer 1, the chain.** A Substrate node in Rust: post-quantum pallets, VQE mining, GRANDPA and BEEFY finality, ML-KEM-768 encrypted P2P, and client-side ML-DSA for the browser wallet.
+- **Layer 2, the QVM.** An EVM-compatible virtual machine in Go (chain 3303) with quantum opcodes, plus a Solidity governance, reward, and serving-economy contract stack.
+- **Layer 3, AethersMind.** The in-process model, decentralised training, knowledge-fabric ingestion, and the serving stack, in Rust, with one-command node onboarding.
+- **Applications.** qbc.network (explorer, wallet, dashboards) and aethersmind.com (the chat-first AI product), plus the post-quantum confidential-transaction proof system.
+
+Source repositories are private while the network is pre-public, and open progressively as it approaches public launch. Published today: the model weights on [Hugging Face](https://huggingface.co/QuantumAI-Blockchain), the live products at [qbc.network](https://qbc.network) and [aethersmind.com](https://aethersmind.com), and the full engineering write-ups on the [qbc.network blog](https://qbc.network/blog).
 
 ---
 
