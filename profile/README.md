@@ -1,108 +1,169 @@
 <div align="center">
 
-# QuantumAI Blockchain
+# SusyLabs
 
-**The AI-native blockchain.** A post-quantum Layer 1 that trains, serves, and attests a frontier AI model across a decentralised network, where the work of intelligence and the work that secures the chain are the same work.
+**Independent AI trust and verification infrastructure.**
 
-Native asset: **QBC**. &nbsp;·&nbsp; Built by **[SusyLabs](https://susylabs.com)**. &nbsp;·&nbsp; The AI is **[AethersMind](https://aethersmind.com)**.
+SusyLabs Pty Ltd · Gold Coast, Australia
 
-[**qbc.network**](https://qbc.network) &nbsp;·&nbsp; [**aethersmind.com**](https://aethersmind.com) &nbsp;·&nbsp; [**susylabs.com**](https://susylabs.com) &nbsp;·&nbsp; [**Hugging Face**](https://huggingface.co/QuantumAI-Blockchain)
+[susylabs.com](https://susylabs.com/) · [qbc.network](https://qbc.network/) · [aethersmind.com](https://aethersmind.com/) · [Orchestrator](https://susylabs.com/orchestrator) · [Hugging Face](https://huggingface.co/QuantumAI-Blockchain)
 
-![Layer 1](https://img.shields.io/badge/L1-Substrate%20%C2%B7%20post--quantum-c5a760) ![Consensus](https://img.shields.io/badge/consensus-VQE%20proof--of--thought-83aa89) ![Model](https://img.shields.io/badge/model-aether--v7.2--unified-blue) ![License](https://img.shields.io/badge/license-MIT-lightgrey)
+![Layer 1](https://img.shields.io/badge/Layer%201-post--quantum%20%C2%B7%20ML--DSA--87-c5a760)
+![Finality](https://img.shields.io/badge/finality-GRANDPA-83aa89)
+![QVM](https://img.shields.io/badge/QVM-chain%20ID%203303-6c8ebf)
+![Status](https://img.shields.io/badge/claims-graded%20LIVE%20%2F%20BUILT%20%2F%20DESIGNED%20%2F%20PLANNED-555555)
 
 </div>
 
 ---
 
-## What this is
+SusyLabs is an Australian technology and intellectual property company. We build **model-agnostic infrastructure that lets any AI system establish identity, provenance, verification and settlement, whoever built the model.** Beside that infrastructure we run an applied AI engineering service, **Orchestrator**, which is being piloted inside our own trade business, **Tensor Plumbing**.
 
-QuantumAI Blockchain is a Layer 1 designed from genesis so that AI **training, inference, and verification are first-class on-chain activities**, not an application bolted on top. The chain is post-quantum from consensus to wallet, its consensus rewards useful scientific computation rather than raw hashing, and the AI model it serves is an on-chain object: its identity is attested on chain, its weights are released publicly, and its improvement is trained by a decentralised network of ordinary machines and finalised with the same guarantees as a token transfer.
+This GitHub organisation is the home of SusyLabs' engineering: the **QBC network** (QuantumAI Blockchain), the **AethersMind** reference AI, and the **Orchestrator** agent framework.
 
-The goal is direct: a frontier AI model that no single company owns, trained and served across thousands of independent nodes, with the payment and the proof of correct work settled on chain. Bitcoin proved money without a central bank. We are building intelligence without a central owner.
+> **Where this stands today:** a live post-quantum network records and finalises provenance commitments for **one reference AI**. Verification of other providers' AI is the roadmap. All validators are currently operated by SusyLabs.
 
-Every claim below is graded **designed / built / live** and never presented as more than it is. Live metrics are shown at [qbc.network](https://qbc.network); figures in this document are dated snapshots.
+### How to read this page
 
----
+Every claim is graded, and none is presented as more than it is.
 
-## The stack
+| Label | Meaning |
+|---|---|
+| **LIVE** | Running in public today |
+| **BUILT** | Implemented and tested, not yet in public use or not yet enforced |
+| **DESIGNED** | Specified, in research or development |
+| **PLANNED** | Proposed work, not started or not yet specified |
 
-### Layer 1 · Post-quantum chain &nbsp;`live`
-
-A Substrate chain secured against classical and quantum adversaries alike.
-
-- **Post-quantum cryptography**: ML-DSA-87 (CRYSTALS-Dilithium5, NIST FIPS 204 Level 5) block signatures, ML-KEM-768 (Kyber) encrypted P2P, Poseidon2 for zero-knowledge circuits.
-- **Useful-work consensus**: each block is sealed by a variational quantum eigensolver problem (Proof-of-SUSY-Alignment). Miners are paid for solving quantum chemistry, not for burning electricity on hashes.
-- **VQE-gated single-leader authoring**: a post-quantum ticket-SSLE election picks one leader per height over a stake-weighted PQ-VRF sortition set, enforced at author, runtime, and peer layers. This is the structural change that lifts the fixed-committee ceiling toward thousands of authors.
-- **Finality**: GRANDPA deterministic finality with a BEEFY and MMR proof layer for light clients and bridges.
-- Post-quantum confidential transfers (shielded, browser-signed) are live.
-
-*Snapshot: `spec_version 172`, continuous block height ~1.75M, five nodes across four machines. Live figures at qbc.network.*
-
-### Layer 2 · QVM &nbsp;`live`
-
-The Quantum Virtual Machine: an EVM-compatible execution layer (Go, chain ID 3303) extended with quantum opcodes and a compliance engine, running a permissionless governance contract stack. Standard Ethereum tooling works against it.
-
-### Layer 3 · AethersMind &nbsp;`live`
-
-The on-chain AI. **aether-v7.2-unified** is a frozen Qwen2.5-7B base plus a ten-expert Sephirot mixture-of-experts adapter, served in-process, with its identity (a hash over the base, the adapter, the tokenizer, and config) committed on chain and its weights released on Hugging Face.
-
-- **Decentralised training, paid per contribution**: a fleet of consumer GPUs trains improvements into the served model with DiLoCo. An epoch is only finalised, and only rewarded, if it passes an independent held-out evaluation; a regressing or poisoning round is rolled back and pays nothing.
-- **Knowledge fabric**: millions of content-addressed vectors ground every answer with retrieval, reranked before generation.
-- **A consciousness probe**: an integrated-information metric (Φ) read from the served model's own attention, mirrored on chain.
-
-*Snapshot: aether-v7.2-unified, 5.6M+ knowledge vectors, weights public on Hugging Face.*
-
-### The frontier · Decentralised serving of a giant model &nbsp;`built, not live`
-
-A stack to serve a **2.8-trillion-parameter open Mixture-of-Experts** (Kimi-K3 class) across ordinary **12GB consumer GPUs**, paid per token on chain, owned by no one. The model is sharded by layer across volunteer nodes; a token hops node to node; each hop is signed and settled against an on-chain proof. The primitives (a 4-bit MXFP4 codec, sparse expert dispatch, the layer pipeline, per-layer Merkle verify-before-load, per-hop settlement, redundancy and reroute) are built and hardened. It is not live: it needs the weights mirrored and a fleet of volunteer nodes. The engineering is documented in full: [serving a frontier MoE on 12GB GPUs](https://qbc.network/blog/serving-a-frontier-moe-on-12gb-gpus).
+Live figures are at [qbc.network](https://qbc.network/). Numbers on this page are dated snapshots.
 
 ---
 
-## AethersMind
+## The problem
 
-**[aethersmind.com](https://aethersmind.com)** is the AI product: a public AI whose evolution you can verify. Use it, inspect the model behind it, and check every claim on chain. AethersMind is the model that Layer 3 trains and serves, and the interface most people meet the network through.
+AI systems ask to be trusted. Few can be checked. As AI acts with more autonomy, five questions keep coming back, and today each is usually answered by the company that built or ran the model:
 
-## SusyLabs
+1. **Identity** — Which model, and which version of it, is this?
+2. **Execution verification** — Did that model actually produce this output?
+3. **Provenance** — Where did a model, checkpoint or output come from, and what changed along the way?
+4. **Accountability** — When something is disputed, is there a record neither side controls?
+5. **Settlement** — How are the people who contribute compute, data or checking work paid, by rules everyone can inspect?
 
-**[susylabs.com](https://susylabs.com)** is the research and engineering lab that builds QuantumAI Blockchain and AethersMind. Its work spans post-quantum cryptography, decentralised training, and useful-work consensus. Everything above the code (naming, honesty standards, model-release law, security posture) is governed by the SusyLabs Operating Manual.
+## How the pieces fit
 
----
+The company builds the infrastructure. The network runs it. Our own AI demonstrates it. Other AI systems are who it is for.
 
-## Why it is different
-
-- **Post-quantum, end to end.** Signatures, key exchange, VRF, and confidential transactions are all quantum-resistant today, not on a migration roadmap.
-- **Consensus that does something.** Block production is variational quantum computation, designed to pair with the on-chain AI attestation loop.
-- **The model is on-chain.** Attested, versioned, and released, so the "the blockchain tracks the mind" claim is checkable rather than rhetorical.
-- **Decentralised and incentivised.** The network trains the model today and is built to serve it next, with nodes paid for the work they can prove they did.
-- **Honest by construction.** Claims are graded designed / built / live, and every headline links to an independent check.
-
----
-
-## What we build
-
-Roughly two dozen components across the three layers and the frontier serving stack.
-
-- **Layer 1, the chain.** A Substrate node in Rust: post-quantum pallets, VQE mining, GRANDPA and BEEFY finality, ML-KEM-768 encrypted P2P, and client-side ML-DSA for the browser wallet.
-- **Layer 2, the QVM.** An EVM-compatible virtual machine in Go (chain 3303) with quantum opcodes, plus a Solidity governance, reward, and serving-economy contract stack.
-- **Layer 3, AethersMind.** The in-process model, decentralised training, knowledge-fabric ingestion, and the serving stack, in Rust, with one-command node onboarding.
-- **Applications.** qbc.network (explorer, wallet, dashboards) and aethersmind.com (the chat-first AI product), plus the post-quantum confidential-transaction proof system.
-
-Source repositories are private while the network is pre-public, and open progressively as it approaches public launch. Published today: the model weights on [Hugging Face](https://huggingface.co/QuantumAI-Blockchain), the live products at [qbc.network](https://qbc.network) and [aethersmind.com](https://aethersmind.com), and the full engineering write-ups on the [qbc.network blog](https://qbc.network/blog).
+| # | Layer | Role |
+|---|---|---|
+| 01 | **SusyLabs Pty Ltd** — the company | Researches, engineers and commercialises the infrastructure |
+| 02 | **QBC network** (QuantumAI Blockchain) — the network | Consensus, cryptographic commitments, provenance, model coordination and settlement |
+| 03 | **Aether / AethersMind** — the reference implementation | Our own AI, run on the infrastructure as an internal reference and public demonstration. Never a dependency for other AI systems |
+| 04 | **External AI ecosystem** — potential users | e.g. Claude, OpenAI models, Gemini, Llama, local models. *Examples only: no relationship exists with any of them, and none uses the infrastructure today* |
 
 ---
 
-## Run a node
+## QBC network · post-quantum Layer 1 for AI identity, provenance and settlement
 
-Join the network with the hardware you already own, and earn QBC for the work you can prove you did. Pick a role at **[qbc.network/run-a-node](https://qbc.network/run-a-node)**: train the model from a GPU (paid from the live reward pool today), secure the chain as a validator, or serve a slice of the frontier model when the fleet opens.
+[qbc.network](https://qbc.network/) · chain ID 3303
+
+The network records and finalises cryptographic commitments about AI models: which model, which checkpoint, and what was committed when. It is designed to serve any model; today it serves one.
+
+| Component | Status | Limitation |
+|---|---|---|
+| Post-quantum Layer 1, six nodes *(snapshot 13 Nov 2026)* | **LIVE** | All nodes operated by SusyLabs, on three machines |
+| GRANDPA finality | **LIVE** | Four voters; two keys on one machine |
+| ML-DSA-87 signatures in production | **LIVE** | No third-party audit |
+| VQE-gated single-leader authoring (a VQE-gated proof in each block) | **LIVE** | The circuit cannot reach the ground state; safety rests on validators and finality |
+| Post-quantum leader election | **BUILT** | Not assigning slots; fallback authoring in use |
+| Post-quantum confidential transfers | **LIVE** | Internal review only |
+| QVM — EVM-compatible contract layer, 135 contracts *(snapshot 13 Nov 2026)*, anchored to the L1 | **LIVE** | Single sequencer; single trusted anchor submitter |
+| Model checkpoint registry | **LIVE** | One model, one lineage; only validators may submit |
+| Per-block commitments to AethersMind's state | **LIVE** | Self-attested: signed by company keys from an unauthenticated feed |
+| Proof-of-Thought commitments | **BUILT** | Not yet enforced |
+
+Explore it: Explorer · QVM · post-quantum browser wallet · dashboard · docs — all at [qbc.network](https://qbc.network/).
+
+## AethersMind · the reference AI
+
+[aethersmind.com](https://aethersmind.com/)
+
+A working AI whose model identity and training record are committed to a public network, and the one AI the QBC network records today, which makes it the working example of what the network does.
+
+- **Served model:** `aether-v7.2-unified` — one tracked model, its hash recorded on chain.
+- **Grounding:** answers are grounded in a retrieval fabric whose roots are committed on chain.
+- **Training:** multi-worker training (Aether-Net) runs on company machines and updates a small adapter. No outside contributor yet.
+- **Releases:** [Hugging Face](https://huggingface.co/QuantumAI-Blockchain).
+- **Agents on the reference AI:** **PLANNED**.
+
+## The three pillars · today and next
+
+| Pillar | Today | Next (planned) |
+|---|---|---|
+| **Verifiable execution** — can a third party check what an AI did? | **LIVE:** signed attestations (evidence level L2) for one reference AI, signed by SusyLabs-operated keys. Proof-of-Thought built, not enforced. Nothing verifies inference today. | Receipts for any model at L1 and L2, starting with an external-model demonstrator with no AethersMind code in its path |
+| **Verifiable evolution** — can anyone trace how a model changed? | **LIVE:** checkpoint registry for one lineage, validator-only submission. Release process (evaluate, card, weights, attest, announce) run twice, by hand. | Open model identity registry: any account registers a namespace; checkpoints carry a parent pointer, evaluation hash and model-card hash |
+| **Verifiable economics** — can the people doing the work be paid by inspectable rules? | **LIVE:** epoch settlement at trivial scale, to company addresses. No outside contributor has been paid. | Settlement keyed by model and registrant, fees for receipts and registration, validators not operated by SusyLabs |
+
+### Proposed architecture
+
+*Conceptual integration, not a feature claimed as live.*
+
+```
+01 AI model / inference provider        LIVE: AethersMind        PLANNED: other models
+        │  model output
+02 Cryptographic inference verification PLANNED (e.g. a zkML prover; third-party provers exist as prototypes)
+        │  proof of execution
+03 QBC verification and consensus       LIVE: consensus + model identity (one model)   PLANNED: proof verification
+        │  independent network verification
+04 Permanent verification record        LIVE: commitments        PLANNED: full verification record
+        │  a record anyone can check
+05 QBC settlement and incentives        LIVE: small scale, company addresses only      PLANNED: open settlement
+```
+
+Roadmap: milestones **M1 to M6**, all planned, with acceptance criteria and risks — [susylabs.com/roadmap](https://susylabs.com/roadmap).
 
 ---
+
+## Orchestrator · applied AI engineering, piloted at Tensor Plumbing
+
+[susylabs.com/orchestrator](https://susylabs.com/orchestrator) · Status: **BUILT**
+
+Orchestrator is SusyLabs' applied AI service: agents engineered around a business's own operation and shipped to the client's own GitHub repository from commit one, owned by the client indefinitely. It sits beside the verification infrastructure, not inside it.
+
+- **Framework:** Rust + Tokio, single static binary, MCP-ready tools, memory, evaluation and observability built in.
+- **Models:** Anthropic, OpenAI or local models via Ollama — swapped by changing one line of TOML.
+- **Commercials:** cost-price, no lock-in, no required retainer.
+
+### The pilot: Tensor Plumbing
+
+[Tensor Plumbing](https://tensorplumbing.com/) is SusyLabs' own licensed plumbing and gas business on the Gold Coast. It is where Orchestrator is proven before it is sold: **four agents are built and running in shadow mode inside Tensor Plumbing's ServiceM8 account.** No paying client has been served yet.
+
+| Agent | What it does |
+|---|---|
+| **After-hours receptionist** | Missed call → qualifies the caller, books the job into ServiceM8, texts a confirmation |
+| **Quote drafter** | Notes and site photos → a drafted quote against the price book, on the right job, ready to check and send |
+| **Invoice chaser** | Finished and unpaid → scheduled, polite follow-ups |
+| **Review and win-back** | Job complete → review request, then later reactivation |
+
+More: [Orchestrator for ServiceM8](https://susylabs.com/orchestrator/servicem8). *ServiceM8 is a third-party product; SusyLabs is not affiliated with, endorsed by or a partner of ServiceM8.*
+
+---
+
+## Code and access
+
+- Most source repositories are private while the network is pre-public, and open progressively towards public launch.
+- Published today: the live products at [qbc.network](https://qbc.network/) and [aethersmind.com](https://aethersmind.com/), model releases on [Hugging Face](https://huggingface.co/QuantumAI-Blockchain), and engineering write-ups on the [SusyLabs blog](https://susylabs.com/blog).
+- **SDKs:** a Python SDK exists and is being rebuilt; it is out of date and covers the reference AI only.
+- **Run a node:** what joining involves today — [qbc.network/run-a-node](https://qbc.network/run-a-node).
+
+## Work with us
+
+**Design partners.** If you build or deploy AI and need to show a third party which model answered, where a model came from or how it changed, we want to learn what you need before we fix the formats. A design partner is a conversation and a shared test, not a commercial relationship we will announce.
+
+**Orchestrator.** If your business runs on repeat admin, book a 30-minute call via [susylabs.com/orchestrator](https://susylabs.com/orchestrator).
+
+📮 [info@susylabs.com](mailto:info@susylabs.com) · [Investors](https://susylabs.com/investors) · [Security](https://susylabs.com/security)
 
 ## Status and honesty
 
-The chain has run continuously since its mainnet fork. Public, value-bearing launch is gated on items SusyLabs states openly: a custody re-key off the founding keys, a third-party audit, and a real large-scale testnet. We do not claim launch-readiness before those close, and we do not present built work as live. When the frontier model goes live, we will show the block, the root, and the tokens, and you will be able to check every one.
+The base is real and it is small. Public, value-bearing launch is gated on items we state openly: a custody re-key off the founding keys, a third-party audit and a real large-scale testnet. We do not claim launch-readiness before those close, and we do not present built work as live. There are no customers yet for the infrastructure, and we will say so until there are.
 
-<div align="center">
-
-**MIT licensed.** &nbsp;·&nbsp; [qbc.network](https://qbc.network) &nbsp;·&nbsp; [aethersmind.com](https://aethersmind.com) &nbsp;·&nbsp; [susylabs.com](https://susylabs.com) &nbsp;·&nbsp; info@susylabs.com
-
-</div>
+<sub>© 2026 SusyLabs Pty Ltd · Gold Coast, Australia · QBC has no market, no guaranteed value and may have little or no value. Named AI providers are examples only; no relationship exists with any of them.</sub>
