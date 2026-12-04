@@ -2,13 +2,13 @@
 
 # SusyLabs
 
-**Independent AI trust and verification infrastructure.**
+**Independent, model-agnostic AI trust and verification infrastructure, built on post-quantum cryptography (ML-DSA-87, NIST FIPS 204).**
 
 SusyLabs Pty Ltd · Gold Coast, Australia
 
 [susylabs.com](https://susylabs.com/) · [qbc.network](https://qbc.network/) · [aethersmind.com](https://aethersmind.com/) · [Orchestrator](https://susylabs.com/orchestrator) · [Hugging Face](https://huggingface.co/QuantumAI-Blockchain)
 
-![Layer 1](https://img.shields.io/badge/Layer%201-post--quantum%20%C2%B7%20ML--DSA--87-c5a760)
+![Coin spends](https://img.shields.io/badge/coin%20spends-ML--DSA--87%20(FIPS%20204)-c5a760)
 ![Finality](https://img.shields.io/badge/finality-GRANDPA-83aa89)
 ![QVM](https://img.shields.io/badge/QVM-chain%20ID%203303-6c8ebf)
 ![Status](https://img.shields.io/badge/claims-graded%20LIVE%20%2F%20BUILT%20%2F%20DESIGNED%20%2F%20PLANNED-555555)
@@ -21,7 +21,7 @@ SusyLabs is an Australian technology and intellectual property company. We build
 
 This GitHub organisation is the home of SusyLabs' engineering: the **QBC network** (QuantumAI Blockchain), the **AethersMind** reference AI, and the **Orchestrator** agent framework.
 
-> **Where this stands today:** a live post-quantum network records and finalises provenance commitments for **one reference AI**. Verification of other providers' AI is the roadmap. All validators are currently operated by SusyLabs.
+> **Where this stands today:** a live, governed network (approved validators) records and finalises provenance commitments for **one reference AI**. Verification of other providers' AI is the roadmap. All validators are currently operated by SusyLabs. QBC coin spends are signed with ML-DSA-87 (NIST FIPS 204); block production and finality keys are classical today, and moving them to post-quantum keys is designed.
 
 ### How to read this page
 
@@ -61,7 +61,7 @@ The company builds the infrastructure. The network runs it. Our own AI demonstra
 
 ---
 
-## QBC network · post-quantum Layer 1 for AI identity, provenance and settlement
+## QBC network · a governed Layer 1 for AI identity, provenance and settlement
 
 [qbc.network](https://qbc.network/) · chain ID 3303
 
@@ -69,9 +69,9 @@ The network records and finalises cryptographic commitments about AI models: whi
 
 | Component | Status | Limitation |
 |---|---|---|
-| Post-quantum Layer 1, six nodes *(snapshot 13 Nov 2026)* | **LIVE** | All nodes operated by SusyLabs, on three machines |
+| Governed Layer 1 (approved validators), six nodes *(snapshot 13 Nov 2026)* | **LIVE** | All nodes operated by SusyLabs, on three machines |
 | GRANDPA finality | **LIVE** | Four voters; two keys on one machine |
-| ML-DSA-87 signatures in production | **LIVE** | No third-party audit |
+| ML-DSA-87 (NIST FIPS 204) signatures on QBC coin spends | **LIVE** | No third-party audit. Block production and finality keys are classical today; moving them to post-quantum keys is designed |
 | VQE-gated single-leader authoring (a VQE-gated proof in each block) | **LIVE** | The circuit cannot reach the ground state; safety rests on validators and finality |
 | Post-quantum leader election | **BUILT** | Not assigning slots; fallback authoring in use |
 | Post-quantum confidential transfers | **LIVE** | Internal review only |
@@ -80,7 +80,7 @@ The network records and finalises cryptographic commitments about AI models: whi
 | Per-block commitments to AethersMind's state | **LIVE** | Self-attested: signed by company keys from an unauthenticated feed |
 | Proof-of-Thought commitments | **BUILT** | Not yet enforced |
 
-Explore it: Explorer · QVM · post-quantum browser wallet · dashboard · docs, all at [qbc.network](https://qbc.network/).
+Explore it: Explorer · QVM · browser wallet · dashboard · docs, all at [qbc.network](https://qbc.network/).
 
 ## AethersMind · the reference AI
 
@@ -90,7 +90,7 @@ A working AI whose model identity and training record are committed to a public 
 
 - **Served model:** `aether-v7.2-unified`: one tracked model, its hash recorded on chain.
 - **Grounding:** answers are grounded in a retrieval fabric whose roots are committed on chain.
-- **Training:** multi-worker training (Aether-Net) runs on company machines and updates a small adapter. No outside contributor yet.
+- **Training:** multi-worker training (Aether-Net) has run on company machines and updated a small adapter; it is paused while the base model is replaced. No outside contributor yet.
 - **Releases:** [Hugging Face](https://huggingface.co/QuantumAI-Blockchain).
 - **Agents on the reference AI:** **PLANNED**.
 
@@ -121,6 +121,13 @@ A working AI whose model identity and training record are committed to a public 
 Roadmap: milestones **M1 to M6**, all planned, with acceptance criteria and risks: [susylabs.com/roadmap](https://susylabs.com/roadmap).
 
 ---
+
+## Products in development
+
+| Product | Status |
+|---|---|
+| **Attesva**: graded evidence about what an AI did, anchored on the QBC network | **DESIGNED**, in build. No users, pilots or sign-ups |
+| **QV wallet**: desktop custody and governance console for validators and institutions | **BUILT**. Test releases for internal use only |
 
 ## Orchestrator · applied AI engineering, piloted at Tensor Plumbing
 
@@ -156,7 +163,7 @@ More: [Orchestrator for ServiceM8](https://susylabs.com/orchestrator/servicem8).
 
 ## Work with us
 
-**Design partners.** If you build or deploy AI and need to show a third party which model answered, where a model came from or how it changed, we want to learn what you need before we fix the formats. A design partner is a conversation and a shared test, not a commercial relationship we will announce.
+**Availability.** Nothing in the infrastructure is offered to users yet: there are no customers, pilots or design partners. Attesva will not be offered to anyone until it is complete.
 
 **Orchestrator.** If your business runs on repeat admin, book a 30-minute call via [susylabs.com/orchestrator](https://susylabs.com/orchestrator).
 
