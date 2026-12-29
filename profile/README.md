@@ -17,9 +17,9 @@ SusyLabs Pty Ltd · Gold Coast, Australia
 
 ---
 
-SusyLabs is an Australian technology and intellectual property company. We build **model-agnostic infrastructure that lets any AI system establish identity, provenance, verification and settlement, whoever built the model.** Beside that infrastructure we run an applied AI engineering service, **Orchestrator**, which is being piloted inside our own trade business, **Tensor Plumbing**.
+SusyLabs is an Australian technology and intellectual property company. We build **model-agnostic infrastructure that lets any AI system establish identity, provenance, verification and settlement, whoever built the model.**
 
-This GitHub organisation is the home of SusyLabs' engineering: the **QBC network** (QuantumAI Blockchain), the **AethersMind** reference AI, and the **Orchestrator** agent framework.
+This GitHub organisation is the home of SusyLabs' engineering: the **QBC network** (QuantumAI Blockchain) and the **AethersMind** reference AI.
 
 > **Where this stands today:** a live, governed network (approved validators) records and finalises provenance commitments for **one reference AI**. Verification of other providers' AI is the roadmap. All validators are currently operated by SusyLabs. QBC coin spends are signed with ML-DSA-87 (NIST FIPS 204); block production and finality keys are classical today, and moving them to post-quantum keys is designed.
 
