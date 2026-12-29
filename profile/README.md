@@ -2,150 +2,140 @@
 
 # QuantumAI Blockchain (qbc.network)
 
-**Independent, model-agnostic AI trust and verification infrastructure, built on post-quantum cryptography (ML-DSA-87, NIST FIPS 204).**
+**A general-purpose Layer 1 blockchain with its own currency, post-quantum coin signatures and the QVM, an EVM-compatible virtual machine that runs Solidity.**
 
-SusyLabs Pty Ltd · Gold Coast, Australia
-
-[susylabs.com](https://susylabs.com/) · [qbc.network](https://qbc.network/) · [aethersmind.com](https://aethersmind.com/) · [Hugging Face](https://huggingface.co/QuantumAI-Blockchain)
+[qbc.network](https://qbc.network/) · [Whitepaper](https://qbc.network/docs/whitepaper) · [Explorer](https://qbc.network/explorer) · [QVM](https://qbc.network/qvm) · [Docs](https://qbc.network/docs) · [Roadmap](https://qbc.network/roadmap)
 
 ![Coin spends](https://img.shields.io/badge/coin%20spends-ML--DSA--87%20(FIPS%20204)-c5a760)
 ![Finality](https://img.shields.io/badge/finality-GRANDPA-83aa89)
 ![QVM](https://img.shields.io/badge/QVM-chain%20ID%203303-6c8ebf)
 ![Status](https://img.shields.io/badge/claims-graded%20LIVE%20%2F%20BUILT%20%2F%20DESIGNED%20%2F%20PLANNED-555555)
 
+Built and operated by [SusyLabs](https://susylabs.com/) · Gold Coast, Australia
+
 </div>
 
 ---
 
-SusyLabs is an Australian technology and intellectual property company. We build **model-agnostic infrastructure that lets any AI system establish identity, provenance, verification and settlement, whoever built the model.**
+QuantumAI Blockchain, qbc.network for short, is a general-purpose blockchain: a Substrate-based Layer 1 with a UTXO ledger and its own currency, QBC, and a second layer, the QVM, that runs Solidity contracts. Mined blocks carry a proof of quantum-circuit optimisation work, coins are spent with post-quantum signatures, and GRANDPA finalises the chain.
 
-This GitHub organisation is the home of SusyLabs' engineering: the **QBC network** (QuantumAI Blockchain) and the **AethersMind** reference AI.
+The QVM follows the EVM at the osaka fork and runs unmodified Solidity, so it is built for the same kinds of contracts as Ethereum: tokens, NFTs, multi-tokens, governance, exchanges, escrow and applications. It then adds opcodes the EVM does not have, for quantum simulation, post-quantum signature checks and reading AI state.
 
-> **Where this stands today:** a live, governed network (approved validators) records and finalises provenance commitments for **one reference AI**. Verification of other providers' AI is the roadmap. All validators are currently operated by SusyLabs. QBC coin spends are signed with ML-DSA-87 (NIST FIPS 204); block production and finality keys are classical today, and moving them to post-quantum keys is designed.
+> **Where it stands today:** the chain is live. It is a governed, permissioned network: validators are approved, and SusyLabs operates all of them. The QVM is live for SusyLabs' internal use only, so outside users cannot deploy contracts yet. No third-party security audit has been done.
 
-### How to read this page
+## What the chain does
 
-Every claim is graded, and none is presented as more than it is.
+| Function | How it works | Status |
+|---|---|---|
+| **Moves value** | UTXO ledger with a native currency, QBC. Every coin spend is signed with ML-DSA-87 (NIST FIPS 204) and checked in the runtime | **LIVE** |
+| **Runs smart contracts** | The QVM: general-purpose and EVM-compatible, chain ID 3303 | **LIVE**, internal use only |
+| **Proves work** | Each mined block carries a variational quantum eigensolver (VQE) proof that the runtime recomputes and checks against an energy gate | **LIVE** |
+| **Finalises blocks** | GRANDPA finality by approved validators | **LIVE** |
+| **Proves finality to others** | BEEFY and Merkle Mountain Range commitments that light clients and bridges can verify | **LIVE** |
+| **Bridges its layers** | QBC moves one to one between the Layer 1 and the QVM, locked in escrow on one side and minted on the other | **LIVE**, operator use only |
+| **Registers keys** | On-chain post-quantum key registry and account registration | **LIVE** |
+| **Records evidence about AI** | Model checkpoint registry, trust registry and evidence records. [AethersMind](https://aethersmind.com/) is the first model on it | **LIVE** |
+| **Hides amounts** | Post-quantum confidential transfers, version 2. Earlier versions are retired | **BUILT**, not live |
 
-| Label | Meaning |
+**LIVE** means running today. **BUILT** means implemented and tested, not yet in use. **DESIGNED** means specified, in research or development. **PLANNED** means proposed.
+
+## Technical specification
+
+| | Layer 1 | QVM (Layer 2) |
+|---|---|---|
+| **Purpose** | Ledger, consensus, finality, settlement | Smart contracts and applications |
+| **Implementation** | Rust, Substrate runtime | Go, EVM at the osaka fork |
+| **State model** | UTXO | Accounts, Merkle-Patricia trie |
+| **Signatures** | ML-DSA-87 for coin spends | EIP-155 transactions |
+| **Finality** | GRANDPA, with BEEFY and MMR proofs | State root anchored to the Layer 1 about once a minute |
+| **Block parameters** | 3.3 second slot target | 30,000,000 block gas limit |
+| **Interfaces** | Public RPC and explorer | Ethereum JSON-RPC |
+| **Native asset** | QBC, 8 decimals | QBC, bridged one to one |
+
+The [whitepaper](https://qbc.network/docs/whitepaper) is the full specification. Where it and the running code disagree, the code is authoritative.
+
+## The QVM
+
+The QVM is the smart-contract layer. It is written in Go and follows the EVM at the osaka fork.
+
+- **Familiar tools.** It runs unmodified Solidity contracts and works with MetaMask, ethers.js and Foundry over Ethereum JSON-RPC.
+- **21 extra opcodes.** 17 for simulated quantum state, VQE, post-quantum signature checks and risk hooks, and 4 for reading AethersMind state.
+- **Token standards.** QBC-20, QBC-721 and QBC-1155, compatible with ERC-20, ERC-721 and ERC-1155.
+- **Anchored to the Layer 1.** Its state root is submitted to the Layer 1 about once a minute.
+- **QBC only.** The only token on the live QVM is QBC, minted by the bridge against coins locked on the Layer 1.
+
+The quantum opcodes simulate quantum state on classical hardware, and that state is not part of the state root. The QVM has not been benchmarked under sustained load.
+
+## Consensus and mining
+
+- **VQE proof.** A miner optimises an 8-qubit circuit against a Hamiltonian derived for that block. The runtime recomputes the result exactly and rejects the block if it fails.
+- **What it is not.** The work runs on classical hardware, and the result is an upper bound, not a ground state. The safety of the ledger rests on the validators and GRANDPA finality.
+- **Block authoring.** Approved validators author blocks today. VQE-gated single-leader authoring is **DESIGNED**, and its post-quantum leader election is **BUILT**.
+- **Outside miners.** **PLANNED**. The miner check is live and admits approved miners only.
+
+## QBC, the currency
+
+| Parameter | Value |
 |---|---|
-| **LIVE** | Running in public today |
-| **BUILT** | Implemented and tested, not yet in public use or not yet enforced |
-| **DESIGNED** | Specified, in research or development |
-| **PLANNED** | Proposed work, not started or not yet specified |
+| Maximum supply | 3,300,000,000 QBC |
+| Genesis premine | 33,000,000 QBC (1%) |
+| Starting reward | 15.27 QBC per mined block |
+| Emission | The reward falls by the golden ratio each era of 15,474,020 mined blocks, down to 0.1 QBC |
+| Layer 1 fees | Half burned, half to the miner |
 
-Live figures are at [qbc.network](https://qbc.network/). Numbers on this page are dated snapshots.
+## Governance and operations
 
----
-
-## The problem
-
-AI systems ask to be trusted. Few can be checked. As AI acts with more autonomy, five questions keep coming back, and today each is usually answered by the company that built or ran the model:
-
-1. **Identity**: Which model, and which version of it, is this?
-2. **Execution verification**: Did that model actually produce this output?
-3. **Provenance**: Where did a model, checkpoint or output come from, and what changed along the way?
-4. **Accountability**: When something is disputed, is there a record neither side controls?
-5. **Settlement**: How are the people who contribute compute, data or checking work paid, by rules everyone can inspect?
-
-## How the pieces fit
-
-The company builds the infrastructure. The network runs it. Our own AI demonstrates it. Other AI systems are who it is for.
-
-| # | Layer | Role |
-|---|---|---|
-| 01 | **SusyLabs Pty Ltd**: the company | Researches, engineers and commercialises the infrastructure |
-| 02 | **QBC network** (QuantumAI Blockchain): the network | Consensus, cryptographic commitments, provenance, model coordination and settlement |
-| 03 | **Aether / AethersMind**: the reference implementation | Our own AI, run on the infrastructure as an internal reference and public demonstration. Never a dependency for other AI systems |
-| 04 | **External AI ecosystem**: potential users | e.g. Claude, OpenAI models, Gemini, Llama, local models. *Examples only: no relationship exists with any of them, and none uses the infrastructure today* |
-
----
-
-## QBC network · a governed Layer 1 for AI identity, provenance and settlement
-
-[qbc.network](https://qbc.network/) · chain ID 3303
-
-The network records and finalises cryptographic commitments about AI models: which model, which checkpoint, and what was committed when. It is designed to serve any model; today it serves one.
-
-| Component | Status | Limitation |
-|---|---|---|
-| Governed Layer 1 (approved validators), six nodes *(snapshot 13 Nov 2026)* | **LIVE** | All nodes operated by SusyLabs, on three machines |
-| GRANDPA finality | **LIVE** | Four voters; two keys on one machine |
-| ML-DSA-87 (NIST FIPS 204) signatures on QBC coin spends | **LIVE** | No third-party audit. Block production and finality keys are classical today; moving them to post-quantum keys is designed |
-| VQE-gated single-leader authoring (a VQE-gated proof in each block) | **LIVE** | The circuit cannot reach the ground state; safety rests on validators and finality |
-| Post-quantum leader election | **BUILT** | Not assigning slots; fallback authoring in use |
-| Post-quantum confidential transfers | **BUILT** | Version 2 is built, not live. Earlier versions are retired |
-| QVM: EVM-compatible contract layer, 135 contracts *(snapshot 13 Nov 2026)*, anchored to the L1 | **LIVE** | Single sequencer; single trusted anchor submitter |
-| Model checkpoint registry | **LIVE** | One model, one lineage; only validators may submit |
-| Per-block commitments to AethersMind's state | **LIVE** | Self-attested: signed by company keys from an unauthenticated feed |
-| Proof-of-Thought commitments | **BUILT** | Not yet enforced |
-
-Explore it: Explorer · QVM · browser wallet · dashboard · docs, all at [qbc.network](https://qbc.network/).
-
-## AethersMind · the reference AI
-
-[aethersmind.com](https://aethersmind.com/)
-
-A working AI whose model identity and training record are committed to a public network, and the one AI the QBC network records today, which makes it the working example of what the network does.
-
-- **Served model:** `aether-v7.2-unified`: one tracked model, its hash recorded on chain.
-- **Grounding:** answers are grounded in a retrieval fabric whose roots are committed on chain.
-- **Training:** multi-worker training (Aether-Net) has run on company machines and updated a small adapter; it is paused while the base model is replaced. No outside contributor yet.
-- **Releases:** [Hugging Face](https://huggingface.co/QuantumAI-Blockchain).
-- **Agents on the reference AI:** **PLANNED**.
-
-## The three pillars · today and next
-
-| Pillar | Today | Next (planned) |
-|---|---|---|
-| **Verifiable execution**: can a third party check what an AI did? | **LIVE:** signed attestations (evidence level L2) for one reference AI, signed by SusyLabs-operated keys. Proof-of-Thought built, not enforced. Nothing verifies inference today. | Receipts for any model at L1 and L2, starting with an external-model demonstrator with no AethersMind code in its path |
-| **Verifiable evolution**: can anyone trace how a model changed? | **LIVE:** checkpoint registry for one lineage, validator-only submission. Release process (evaluate, card, weights, attest, announce) run twice, by hand. | Open model identity registry: any account registers a namespace; checkpoints carry a parent pointer, evaluation hash and model-card hash |
-| **Verifiable economics**: can the people doing the work be paid by inspectable rules? | **LIVE:** epoch settlement at trivial scale, to company addresses. No outside contributor has been paid. | Settlement keyed by model and registrant, fees for receipts and registration, validators not operated by SusyLabs |
-
-### Proposed architecture
-
-*Conceptual integration, not a feature claimed as live.*
-
-```
-01 AI model / inference provider        LIVE: AethersMind        PLANNED: other models
-        │  model output
-02 Cryptographic inference verification PLANNED (e.g. a zkML prover; third-party provers exist as prototypes)
-        │  proof of execution
-03 QBC verification and consensus       LIVE: consensus + model identity (one model)   PLANNED: proof verification
-        │  independent network verification
-04 Permanent verification record        LIVE: commitments        PLANNED: full verification record
-        │  a record anyone can check
-05 QBC settlement and incentives        LIVE: small scale, company addresses only      PLANNED: open settlement
-```
-
-Roadmap: milestones **M1 to M6**, all planned, with acceptance criteria and risks: [susylabs.com/roadmap](https://susylabs.com/roadmap).
-
----
-
-## Products in development
-
-| Product | Status |
+| Area | Position today |
 |---|---|
-| **Attesva**: graded evidence about what an AI did, anchored on the QBC network | Private preview. Not a public service yet |
-| **QV wallet**: desktop custody and governance console for validators and institutions | **BUILT**. Test releases for internal use only |
+| **Validators** | Approved, not open to anyone. All are operated by SusyLabs |
+| **Runtime upgrades** | Enacted by SusyLabs under a documented key policy |
+| **Consensus changes** | Rehearsed first, and never run without a person present |
+| **Custody keys** | Never generated by an AI agent, by policy |
+| **Releases** | Runtime spec 189 is live, with reproducible node builds |
+| **Next** | Spec 190 and multi-party governance are **PLANNED** |
 
----
+## Security and assurance
+
+| Area | Position today |
+|---|---|
+| **Coin spends** | Post-quantum: ML-DSA-87 (NIST FIPS 204), bound to the network genesis |
+| **Account transactions, block production and finality keys** | Classical. Post-quantum keys are **PLANNED** for spec 190 |
+| **Bridge** | Attester committee operated by SusyLabs. Layer 1 releases are capped by escrow and a 24-hour outflow window |
+| **Internal review** | Repeated internal red-team passes, including a full bridge review in October 2026 |
+| **Third-party audit** | Not done. It is a gate before any value-bearing launch |
+| **Independent cryptographer review** | Not done |
+| **Vulnerability disclosure** | [Published policy](https://susylabs.com/security) with scope and safe harbour |
+
+## Research
+
+Three public preprints support the design. None is peer reviewed yet, and each states its own limits.
+
+| Paper | Archive |
+|---|---|
+| [Post-Quantum Confidential Transactions with In-Runtime STARK Verification](https://susylabs.com/papers/pq-confidential-stark) | [10.5281/zenodo.25493428](https://doi.org/10.5281/zenodo.25493428) |
+| [Variational Quantum Eigensolver Puzzles as Verifiable Useful-Work](https://susylabs.com/papers/vqe-useful-work-consensus) | [10.5281/zenodo.25502678](https://doi.org/10.5281/zenodo.25502678) |
+| [Statistical Zero-Knowledge for Masked-Trace STARKs: A Proof Roadmap](https://susylabs.com/papers/masked-trace-stark-zk-roadmap) | [10.5281/zenodo.25493445](https://doi.org/10.5281/zenodo.25493445) |
+
+## Current limitations
+
+- No outside validator operator. At least three outside operators is a [roadmap](https://susylabs.com/roadmap) criterion.
+- No public testnet, and the QVM is not open to outside contracts.
+- Nothing on the network verifies AI inference today. AI records are commitments and signed attestations, not proof that a model ran.
 
 ## Code and access
 
 - Most source repositories are private while the network is pre-public, and open progressively towards public launch.
-- Published today: the live products at [qbc.network](https://qbc.network/) and [aethersmind.com](https://aethersmind.com/), model releases on [Hugging Face](https://huggingface.co/QuantumAI-Blockchain), and engineering write-ups on the [SusyLabs blog](https://susylabs.com/blog).
-- **SDKs:** a Python SDK exists and is being rebuilt; it is out of date and covers the reference AI only.
-- **Run a node:** what joining involves today: [qbc.network/run-a-node](https://qbc.network/run-a-node).
+- **Papers and reproducible code:** [SusyLabs Research](https://github.com/SusyLabs-Research).
+- **Model releases:** [Hugging Face](https://huggingface.co/QuantumAI-Blockchain).
+- **Running a node:** [qbc.network/run-a-node](https://qbc.network/run-a-node) explains what joining involves today.
 
-## Work with us
+## Contact
 
-**Availability.** Nothing in the infrastructure is offered to users yet: there are no customers, pilots or design partners.
+- General: info@susylabs.com
+- Security reports: security@susylabs.com ([policy](https://susylabs.com/security)). Please do not open a public issue
 
-📮 [info@susylabs.com](mailto:info@susylabs.com) · [Investors](https://susylabs.com/investors) · [Security](https://susylabs.com/security)
+## Disclosures
 
-## Status and honesty
+This page is technical information, not an offer of securities or tokens and not financial advice. QBC has no market, no guaranteed value and may have little or no value. Statuses reflect whitepaper version 5.3.1 and the SusyLabs network page as read on 29 December 2026.
 
-The base is real and it is small. Public, value-bearing launch is gated on items we state openly: a custody re-key off the founding keys, a third-party audit and a real large-scale testnet. We do not claim launch-readiness before those close, and we do not present built work as live. There are no customers yet for the infrastructure, and we will say so until there are.
-
-<sub>© 2026 SusyLabs Pty Ltd · Gold Coast, Australia · QBC has no market, no guaranteed value and may have little or no value. Named AI providers are examples only; no relationship exists with any of them.</sub>
+<sub>© 2026 SusyLabs Pty Ltd · Gold Coast, Australia</sub>
