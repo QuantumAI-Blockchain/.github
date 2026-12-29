@@ -1,12 +1,12 @@
 <div align="center">
 
-# SusyLabs
+# QBC Network
 
 **Independent, model-agnostic AI trust and verification infrastructure, built on post-quantum cryptography (ML-DSA-87, NIST FIPS 204).**
 
 SusyLabs Pty Ltd · Gold Coast, Australia
 
-[susylabs.com](https://susylabs.com/) · [qbc.network](https://qbc.network/) · [aethersmind.com](https://aethersmind.com/) · [Orchestrator](https://susylabs.com/orchestrator) · [Hugging Face](https://huggingface.co/QuantumAI-Blockchain)
+[susylabs.com](https://susylabs.com/) · [qbc.network](https://qbc.network/) · [aethersmind.com](https://aethersmind.com/) · [Hugging Face](https://huggingface.co/QuantumAI-Blockchain)
 
 ![Coin spends](https://img.shields.io/badge/coin%20spends-ML--DSA--87%20(FIPS%20204)-c5a760)
 ![Finality](https://img.shields.io/badge/finality-GRANDPA-83aa89)
@@ -74,7 +74,7 @@ The network records and finalises cryptographic commitments about AI models: whi
 | ML-DSA-87 (NIST FIPS 204) signatures on QBC coin spends | **LIVE** | No third-party audit. Block production and finality keys are classical today; moving them to post-quantum keys is designed |
 | VQE-gated single-leader authoring (a VQE-gated proof in each block) | **LIVE** | The circuit cannot reach the ground state; safety rests on validators and finality |
 | Post-quantum leader election | **BUILT** | Not assigning slots; fallback authoring in use |
-| Post-quantum confidential transfers | **LIVE** | Internal review only |
+| Post-quantum confidential transfers | **BUILT** | Version 2 is built, not live. Earlier versions are retired |
 | QVM: EVM-compatible contract layer, 135 contracts *(snapshot 13 Nov 2026)*, anchored to the L1 | **LIVE** | Single sequencer; single trusted anchor submitter |
 | Model checkpoint registry | **LIVE** | One model, one lineage; only validators may submit |
 | Per-block commitments to AethersMind's state | **LIVE** | Self-attested: signed by company keys from an unauthenticated feed |
@@ -126,7 +126,7 @@ Roadmap: milestones **M1 to M6**, all planned, with acceptance criteria and risk
 
 | Product | Status |
 |---|---|
-| **Attesva**: graded evidence about what an AI did, anchored on the QBC network | **DESIGNED**, in build. No users, pilots or sign-ups |
+| **Attesva**: graded evidence about what an AI did, anchored on the QBC network | Private preview. Not a public service yet |
 | **QV wallet**: desktop custody and governance console for validators and institutions | **BUILT**. Test releases for internal use only |
 
 ## Orchestrator · applied AI engineering, piloted at Tensor Plumbing
@@ -163,7 +163,7 @@ More: [Orchestrator for ServiceM8](https://susylabs.com/orchestrator/servicem8).
 
 ## Work with us
 
-**Availability.** Nothing in the infrastructure is offered to users yet: there are no customers, pilots or design partners. Attesva will not be offered to anyone until it is complete.
+**Availability.** Nothing in the infrastructure is offered to users yet: there are no customers, pilots or design partners.
 
 **Orchestrator.** If your business runs on repeat admin, book a 30-minute call via [susylabs.com/orchestrator](https://susylabs.com/orchestrator).
 
