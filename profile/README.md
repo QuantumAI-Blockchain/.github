@@ -1,6 +1,6 @@
 <div align="center">
 
-# QBC Network
+# QuantumAI Blockchain (qbc.network)
 
 **Independent, model-agnostic AI trust and verification infrastructure, built on post-quantum cryptography (ML-DSA-87, NIST FIPS 204).**
 
@@ -129,29 +129,6 @@ Roadmap: milestones **M1 to M6**, all planned, with acceptance criteria and risk
 | **Attesva**: graded evidence about what an AI did, anchored on the QBC network | Private preview. Not a public service yet |
 | **QV wallet**: desktop custody and governance console for validators and institutions | **BUILT**. Test releases for internal use only |
 
-## Orchestrator · applied AI engineering, piloted at Tensor Plumbing
-
-[susylabs.com/orchestrator](https://susylabs.com/orchestrator) · Status: **BUILT**
-
-Orchestrator is SusyLabs' applied AI service: agents engineered around a business's own operation and shipped to the client's own GitHub repository from commit one, owned by the client indefinitely. It sits beside the verification infrastructure, not inside it.
-
-- **Framework:** Rust + Tokio, single static binary, MCP-ready tools, memory, evaluation and observability built in.
-- **Models:** Anthropic, OpenAI or local models via Ollama, swapped by changing one line of TOML.
-- **Commercials:** cost-price, no lock-in, no required retainer.
-
-### The pilot: Tensor Plumbing
-
-[Tensor Plumbing](https://tensorplumbing.com/) is SusyLabs' own licensed plumbing and gas business on the Gold Coast. It is where Orchestrator is proven before it is sold: **four agents are built and running in shadow mode inside Tensor Plumbing's ServiceM8 account.** No paying client has been served yet.
-
-| Agent | What it does |
-|---|---|
-| **After-hours receptionist** | Missed call → qualifies the caller, books the job into ServiceM8, texts a confirmation |
-| **Quote drafter** | Notes and site photos → a drafted quote against the price book, on the right job, ready to check and send |
-| **Invoice chaser** | Finished and unpaid → scheduled, polite follow-ups |
-| **Review and win-back** | Job complete → review request, then later reactivation |
-
-More: [Orchestrator for ServiceM8](https://susylabs.com/orchestrator/servicem8). *ServiceM8 is a third-party product; SusyLabs is not affiliated with, endorsed by or a partner of ServiceM8.*
-
 ---
 
 ## Code and access
@@ -164,8 +141,6 @@ More: [Orchestrator for ServiceM8](https://susylabs.com/orchestrator/servicem8).
 ## Work with us
 
 **Availability.** Nothing in the infrastructure is offered to users yet: there are no customers, pilots or design partners.
-
-**Orchestrator.** If your business runs on repeat admin, book a 30-minute call via [susylabs.com/orchestrator](https://susylabs.com/orchestrator).
 
 📮 [info@susylabs.com](mailto:info@susylabs.com) · [Investors](https://susylabs.com/investors) · [Security](https://susylabs.com/security)
 
