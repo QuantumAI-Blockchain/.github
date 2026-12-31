@@ -23,6 +23,20 @@ The QVM follows the EVM at the osaka fork and runs unmodified Solidity, so it is
 
 > **Where it stands today:** the chain is live. It is a governed, permissioned network: validators are approved, and SusyLabs operates all of them. The QVM is live for SusyLabs' internal use only, so outside users cannot deploy contracts yet. No third-party security audit has been done.
 
+## How it fits together
+
+```mermaid
+flowchart LR
+  S["Coin spends<br/>signed with ML-DSA-87"] --> L1["Layer 1<br/>UTXO ledger"]
+  M["Mined blocks<br/>VQE proof"] --> L1
+  L1 --> G["GRANDPA<br/>finality"]
+  G --> B["BEEFY proofs<br/>for light clients"]
+  L1 <-->|"QBC, one to one"| Q["QVM<br/>Solidity contracts"]
+  Q -->|"state root,<br/>about once a minute"| L1
+```
+
+The QVM and the bridge are for SusyLabs' own use today.
+
 ## What the chain does
 
 | Function | How it works | Status |
